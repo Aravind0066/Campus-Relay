@@ -56,7 +56,7 @@ const smoothScroll = (e: React.MouseEvent<HTMLAnchorElement | HTMLButtonElement>
 }
 
 function Logo() { return <a href="#top" onClick={e => smoothScroll(e, '#top')} className="logo" aria-label="Relay home"><span className="logo-mark">↗</span><span>relay</span></a> }
-const navItems = [['How it works', '#how-it-works'], ['For Students', '#try-a-relay'], ['For Relayers', '#relayers'], ['For Campuses', '#campuses']]
+const navItems = [['How it works', '#how-it-works'], ['Rewards', '#rewards'], ['For Students', '#try-a-relay'], ['For Relayers', '#relayers'], ['For Campuses', '#campuses']]
 
 function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -352,6 +352,107 @@ function RelayerSection() {
 }
 
 function TrustSection() { return <section className="section trust-section"><div className="section-inner trust-layout"><Reveal><p className="eyebrow"><span /> TRUST, MADE VISIBLE</p><h2>Built around people<br />you share <em>campus with.</em></h2><p>Relay adds structure to the trust that already exists in a campus community.</p></Reveal><Reveal delay={120}><div className="trust-card"><div className="trust-profile"><div className="avatar">AS</div><div><strong>Arjun Sharma</strong><span>Verified student · Hostel C</span></div><b>94 <small>RELIABILITY</small></b></div><div className="trust-progress"><span /><span /><span /><span /></div><div className="trust-checks"><span>✓ Pickup confirmed</span><span>✓ Delivery confirmed</span><span>◷ Report / help</span></div></div></Reveal></div></section> }
+
+function RewardsSection() {
+  return (
+    <section id="rewards" className="section light-green-section">
+      <div className="section-inner">
+        <Reveal>
+          <p className="eyebrow eyebrow-dark"><span /> THE REWARDS</p>
+          <h2>Keep moving,<br /><em>start earning.</em></h2>
+          <p style={{marginTop: '20px', fontSize: '1.2rem', color: '#4a6b41', maxWidth: '500px'}}>Every relay earns points you can use on campus. The more you move, the more you earn.</p>
+        </Reveal>
+        <div className="rewards-grid">
+          {[
+            { title: 'Free Coffee', points: '150 pts', icon: '☕' },
+            { title: 'Cafeteria Discount', points: '300 pts', icon: '🍔' },
+            { title: 'Campus Merch', points: '1200 pts', icon: '👕' }
+          ].map((item, i) => (
+            <Reveal key={item.title} delay={100 + (i * 100)}>
+              <div className="reward-card">
+                <span className="reward-icon">{item.icon}</span>
+                <h3>{item.title}</h3>
+                <strong>{item.points}</strong>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function TestimonialsSection() {
+  const testimonials = [
+    { quote: "It literally takes me an extra 2 minutes on my way to class, and I get free coffee for it. Relay is a no-brainer.", author: "Priya S.", role: "Hostel C" },
+    { quote: "I forgot my lab coat in the library. Someone brought it to me in 10 minutes. I didn't even have to leave the block.", author: "Rahul M.", role: "Academic Block" },
+    { quote: "The best part is knowing exactly who is bringing your stuff. It feels safe and community-driven.", author: "Neha K.", role: "Library" }
+  ];
+  return (
+    <section id="testimonials" className="section light-section">
+      <div className="section-inner">
+        <Reveal>
+          <p className="eyebrow eyebrow-dark"><span /> CAMPUS STORIES</p>
+          <h2>Trusted by<br /><em>the community.</em></h2>
+        </Reveal>
+        <div className="testimonials-grid">
+          {testimonials.map((t, i) => (
+             <Reveal key={i} delay={i * 150}>
+               <div className="testimonial-card">
+                 <p>"{t.quote}"</p>
+                 <div className="testimonial-author">
+                   <div className="avatar">{t.author[0]}</div>
+                   <div>
+                     <strong>{t.author}</strong>
+                     <span>{t.role}</span>
+                   </div>
+                 </div>
+               </div>
+             </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function FAQSection() {
+  const faqs = [
+    { q: "Is it safe to hand over my items?", a: "Yes. All relayers are verified students at your university, and you can see their reliability score before accepting a relay." },
+    { q: "What can I request to be moved?", a: "Everyday campus items: chargers, notebooks, keys, IDs, small lab equipment. Prohibited items include hazardous materials and very valuable electronics." },
+    { q: "What if my item gets delayed?", a: "The system tracks location in real-time. If a relay takes significantly longer than expected, our system flags it and you can report the issue immediately." },
+    { q: "How do I spend my Relay Points?", a: "Points can be redeemed in the app for campus cafeteria discounts, free coffees, or university merchandise." }
+  ];
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
+  return (
+    <section id="faq" className="section light-green-section">
+      <div className="section-inner">
+        <Reveal>
+          <p className="eyebrow eyebrow-dark"><span /> FREQUENTLY ASKED QUESTIONS</p>
+          <h2>Got questions?</h2>
+        </Reveal>
+        <div className="faq-list">
+          {faqs.map((faq, i) => (
+            <Reveal key={i} delay={i * 80}>
+              <div className={`faq-item ${openIndex === i ? 'open' : ''}`}>
+                <button type="button" onClick={() => setOpenIndex(openIndex === i ? null : i)} className="faq-question">
+                  {faq.q}
+                  <span className="faq-toggle">{openIndex === i ? '−' : '+'}</span>
+                </button>
+                <div className="faq-answer-wrapper" style={{ height: openIndex === i ? 'auto' : 0, overflow: 'hidden' }}>
+                  <div className="faq-answer" style={{ opacity: openIndex === i ? 1 : 0, transform: openIndex === i ? 'translateY(0)' : 'translateY(-10px)', transition: '0.4s ease' }}>
+                    <p>{faq.a}</p>
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 function Campuses() { return <section id="campuses" className="section campus-section light-section"><div className="section-inner campus-layout"><Reveal><p className="eyebrow eyebrow-dark"><span /> FOR CAMPUSES</p><h2>Every campus<br />already has<br /><em>a network.</em></h2><p>Relay gives universities a lightweight logistics layer that feels native to student life.</p><a className="button button-dark" href="mailto:hello@relay.campus">Talk to Relay <Arrow /></a></Reveal><Reveal delay={120}><div className="network-art"><div className="network-grid" />{Array.from({ length: 14 }, (_, i) => <span key={i} className={`network-node node-${i}`} />)}<svg viewBox="0 0 420 300" aria-hidden="true"><path d="M30 230L105 164 178 210 225 92 310 151 385 54M105 164L225 92M178 210L310 151M225 92L385 54" /></svg><div className="network-label"><strong>THE MORE CAMPUS MOVES</strong><span>the more useful every route becomes</span></div></div></Reveal></div></section> }
 function Footer() { return <footer><div className="footer-inner"><Logo /><span className="footer-tagline">Keep campus moving.</span><div className="footer-links">{navItems.map(([label, href]) => <a key={label} href={href} onClick={(e) => smoothScroll(e, href)}>{label}</a>)}</div><span className="footer-copy">© 2026 Relay · Built for the people already on their way.</span></div></footer> }
 
@@ -372,6 +473,9 @@ export default function App() {
           <RequestDemo />
           <RelayerSection />
           <TrustSection />
+          <RewardsSection />
+          <TestimonialsSection />
+          <FAQSection />
           <Campuses />
           <section className="final-cta">
             <div>

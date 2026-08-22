@@ -2231,3 +2231,160 @@ footer {
         animation: none
     }
 }
+
+/* Rewards Section */
+.rewards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.reward-card {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    backdrop-filter: blur(10px);
+}
+
+.reward-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08), 0 0 20px rgba(185, 243, 106, 0.2);
+}
+
+.reward-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.reward-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #1a1a1a;
+}
+
+.reward-card strong {
+    color: #4a8a3a;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+/* Testimonials Section */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.testimonial-card {
+    background: rgba(255, 255, 255, 0.6);
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    border-radius: 12px;
+    padding: 35px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 220px;
+}
+
+.testimonial-card p {
+    font-size: 1.15rem;
+    line-height: 1.5;
+    color: #2c332c;
+    font-style: italic;
+    margin-bottom: 25px;
+}
+
+.testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.testimonial-author .avatar {
+    width: 45px;
+    height: 45px;
+    background: #b9f36a;
+    color: #111;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-weight: 800;
+    font-size: 1.2rem;
+}
+
+.testimonial-author div {
+    display: flex;
+    flex-direction: column;
+}
+
+.testimonial-author strong {
+    font-size: 1.05rem;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.testimonial-author span {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+/* FAQ Section */
+.faq-list {
+    margin-top: 50px;
+    max-width: 800px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.faq-item {
+    background: rgba(255, 255, 255, 0.5);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 8px;
+    overflow: hidden;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.faq-item.open {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(185, 243, 106, 0.8);
+}
+
+.faq-question {
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    padding: 20px 25px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.faq-toggle {
+    font-size: 1.5rem;
+    color: #4a8a3a;
+    font-weight: 300;
+}
+
+.faq-answer-wrapper {
+    padding: 0 25px;
+}
+
+.faq-answer {
+    padding-bottom: 25px;
+    color: #444;
+    line-height: 1.6;
+    font-size: 1.05rem;
+}
