@@ -131,6 +131,7 @@ function RequestDemo() {
   const [from, setFrom] = useState('Library');
   const [to, setTo] = useState('Hostel C');
   const [item, setItem] = useState('Charger');
+  const [customItem, setCustomItem] = useState('');
   const [error, setError] = useState('');
   const [status, setStatus] = useState<'idle' | 'searching' | 'found' | 'submitting' | 'tracking' | 'success' | 'empty'>('idle');
 
@@ -212,6 +213,11 @@ function RequestDemo() {
                     <option>Other</option>
                   </select>
                 </label>
+                {item === 'Other' && (
+                  <label className="dropdown-label" style={{ marginTop: '12px' }}>PLEASE SPECIFY
+                    <input type="text" className="dropdown-select" value={customItem} onChange={e => setCustomItem(e.target.value)} placeholder="What needs to move?" style={{ width: '100%', boxSizing: 'border-box' }} />
+                  </label>
+                )}
                 {error && <div className="field-error">{error}</div>}
                 <button type="button" className="button button-lime button-full" onClick={findRelay} disabled={from === to}>Find a Relay <Arrow /></button>
               </>
