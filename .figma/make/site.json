@@ -1,0 +1,10 @@
+{
+  "description": "Delivers a premium, world-class platform designed for startups seeking a classy, client-ready solution that elevates their brand and user experience.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
