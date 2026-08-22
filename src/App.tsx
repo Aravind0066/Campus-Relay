@@ -181,7 +181,7 @@ export default function App() {
     <>
       <Loader onComplete={() => {}} />
       <div className="app">
-        <div className="glass-container">
+
           <Navbar />
           <main>
             <Hero />
@@ -201,7 +201,7 @@ export default function App() {
             <div className="final-route">•••••<span>→</span>•••••</div>
           </section>
         </main>
-        </div>
+
         <Footer />
       </div>
     </>
