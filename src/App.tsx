@@ -181,13 +181,14 @@ export default function App() {
     <>
       <Loader onComplete={() => {}} />
       <div className="app">
-        <Navbar />
-        <main>
-          <Hero />
-          <StorySection />
-          <DifferenceSection />
-          <HowItWorks />
-          <RequestDemo />
+        <div className="glass-container">
+          <Navbar />
+          <main>
+            <Hero />
+            <StorySection />
+            <DifferenceSection />
+            <HowItWorks />
+            <RequestDemo />
           <RelayerSection />
           <TrustSection />
           <Campuses />
@@ -200,6 +201,7 @@ export default function App() {
             <div className="final-route">•••••<span>→</span>•••••</div>
           </section>
         </main>
+        </div>
         <Footer />
       </div>
     </>

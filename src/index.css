@@ -499,15 +499,25 @@ html {
 
 body {
     margin: 0;
-    background: #121512;
+    background: linear-gradient(135deg, #0a0e07, #121512);
     color: #f3f1e9;
-    font-family: 'Manrope', sans-serif;
+    font-family: 'Outfit', sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden
 }
 
 .app {
     overflow: hidden
+}
+
+.glass-container {
+  background: rgba(18, 21, 18, 0.68);
+  backdrop-filter: blur(12px);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 24px;
+  margin: 0 auto;
+  max-width: 1450px;
 }
 
 a {
