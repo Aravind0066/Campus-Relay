@@ -129,7 +129,9 @@ function HowItWorks() { const steps = [{ n: '01', title: 'Request', body: 'Tell 
 
 function RequestDemo() {
   const [from, setFrom] = useState('Library');
+  const [customFrom, setCustomFrom] = useState('');
   const [to, setTo] = useState('Hostel C');
+  const [customTo, setCustomTo] = useState('');
   const [item, setItem] = useState('Charger');
   const [customItem, setCustomItem] = useState('');
   const [error, setError] = useState('');
@@ -197,13 +199,25 @@ function RequestDemo() {
                 <label className="dropdown-label">FROM
                   <select className="dropdown-select" value={from} onChange={e => { setFrom(e.target.value); setError(''); }}>
                     {locations.map(loc => <option key={loc}>{loc}</option>)}
+                    <option>Other</option>
                   </select>
                 </label>
+                {from === 'Other' && (
+                  <label className="dropdown-label" style={{ marginTop: '12px', marginBottom: '12px' }}>PLEASE SPECIFY
+                    <input type="text" className="dropdown-select" value={customFrom} onChange={e => setCustomFrom(e.target.value)} placeholder="Where from?" style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff', color: '#1a1a1a', marginTop: '6px' }} />
+                  </label>
+                )}
                 <label className="dropdown-label">TO
                   <select className="dropdown-select" value={to} onChange={e => { setTo(e.target.value); setError(''); }}>
                     {locations.map(loc => <option key={loc}>{loc}</option>)}
+                    <option>Other</option>
                   </select>
                 </label>
+                {to === 'Other' && (
+                  <label className="dropdown-label" style={{ marginTop: '12px', marginBottom: '12px' }}>PLEASE SPECIFY
+                    <input type="text" className="dropdown-select" value={customTo} onChange={e => setCustomTo(e.target.value)} placeholder="Where to?" style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff', color: '#1a1a1a', marginTop: '6px' }} />
+                  </label>
+                )}
                 <label className="dropdown-label">WHAT
                   <select className="dropdown-select" value={item} onChange={e => setItem(e.target.value)}>
                     <option>Charger</option>
@@ -255,7 +269,7 @@ function RequestDemo() {
                     <strong>Arjun is already going your way.</strong>
                   </div>
                 </div>
-                <div className="match-route"><span>{from}</span><i>→</i><span>{to}</span></div>
+                <div className="match-route"><span>{from === 'Other' ? (customFrom || 'Other') : from}</span><i>→</i><span>{to === 'Other' ? (customTo || 'Other') : to}</span></div>
                 <div className="match-meta"><span><b>8 min</b> arrival</span><span><b>+20</b> Relay Points</span></div>
                 <button type="button" className="button button-lime button-full" onClick={submitRequest}>Request Relay <Arrow /></button>
               </div>
