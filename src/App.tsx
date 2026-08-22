@@ -135,7 +135,7 @@ function RequestDemo() {
   const [item, setItem] = useState('Charger');
   const [customItem, setCustomItem] = useState('');
   const [error, setError] = useState('');
-  const [status, setStatus] = useState<'idle' | 'searching' | 'found' | 'submitting' | 'tracking' | 'success' | 'empty'>('idle');
+  const [status, setStatus] = useState<'idle' | 'searching' | 'found' | 'submitting' | 'waiting_for_acceptance' | 'rejected' | 'tracking' | 'success' | 'empty'>('idle');
 
   const findRelay = () => {
     if (from === to) {
@@ -155,7 +155,7 @@ function RequestDemo() {
 
   const submitRequest = () => {
     setStatus('submitting');
-    window.setTimeout(() => setStatus('tracking'), 1500);
+    window.setTimeout(() => setStatus('waiting_for_acceptance'), 1500);
   };
 
   const finishRelay = () => {
@@ -169,6 +169,17 @@ function RequestDemo() {
   };
 
   useEffect(() => {
+    if (status === 'waiting_for_acceptance') {
+      const timer = window.setTimeout(() => {
+        if (Math.random() > 0.3) {
+          setStatus('tracking');
+          showToast('Relay accepted!', 'success');
+        } else {
+          setStatus('rejected');
+        }
+      }, 2500);
+      return () => clearTimeout(timer);
+    }
     if (status === 'tracking') {
       const timer = window.setTimeout(finishRelay, 3000);
       return () => clearTimeout(timer);
@@ -189,7 +200,7 @@ function RequestDemo() {
             <div className="panel-header">
               <div>
                 <span className="status-kicker">{status === 'idle' ? 'NEW REQUEST' : 'RELAY STATUS'}</span>
-                <h3>{status === 'idle' ? 'What needs to move?' : status === 'tracking' ? 'In Transit' : status === 'success' ? 'Relay Complete' : status === 'empty' ? 'No Match' : 'Matching...'}</h3>
+                <h3>{status === 'idle' ? 'What needs to move?' : status === 'tracking' ? 'In Transit' : status === 'success' ? 'Relay Complete' : status === 'empty' ? 'No Match' : status === 'rejected' ? 'Declined' : status === 'waiting_for_acceptance' ? 'Pending Acceptance' : 'Matching...'}</h3>
               </div>
               <span className="panel-step">01—03</span>
             </div>
@@ -282,6 +293,29 @@ function RequestDemo() {
                   <motion.circle r="3" fill="#5b874f" initial={{ cx: 10, cy: 10 }} animate={{ cx: 90, cy: 10 }} transition={{ duration: 1.2, ease: "easeInOut" }} />
                 </svg>
                 <div className="submitting-text">REQUEST SENT</div>
+              </div>
+            )}
+
+            {status === 'waiting_for_acceptance' && (
+              <div className="finding">
+                <svg viewBox="0 0 100 20" className="searching-svg">
+                  <motion.path d="M 10 10 L 90 10" stroke="#e0e0e0" strokeWidth="2" strokeDasharray="4 4" />
+                  <motion.path d="M 10 10 L 90 10" stroke="#5b874f" strokeWidth="2"
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity }}
+                  />
+                </svg>
+                <div className="searching-text">Waiting for Arjun to accept...</div>
+              </div>
+            )}
+
+            {status === 'rejected' && (
+              <div className="empty-state">
+                <div className="empty-title">Relay Declined</div>
+                <div className="empty-copy">Arjun couldn't take this relay right now.</div>
+                <button type="button" className="button button-lime button-full" onClick={findRelay}>Find another Relay</button>
+                <button type="button" className="button button-full" onClick={() => setStatus('idle')} style={{marginTop: '12px', background: 'transparent', color: '#1b241c', border: '1px solid #ccd7c8'}}>Cancel</button>
               </div>
             )}
 
