@@ -215,7 +215,7 @@ function RequestDemo() {
                 </label>
                 {item === 'Other' && (
                   <label className="dropdown-label" style={{ marginTop: '12px' }}>PLEASE SPECIFY
-                    <input type="text" className="dropdown-select" value={customItem} onChange={e => setCustomItem(e.target.value)} placeholder="What needs to move?" style={{ width: '100%', boxSizing: 'border-box' }} />
+                    <input type="text" className="dropdown-select" value={customItem} onChange={e => setCustomItem(e.target.value)} placeholder="What needs to move?" style={{ width: '100%', boxSizing: 'border-box', backgroundColor: '#ffffff', color: '#1a1a1a' }} />
                   </label>
                 )}
                 {error && <div className="field-error">{error}</div>}
