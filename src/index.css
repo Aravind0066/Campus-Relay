@@ -543,6 +543,25 @@ select {
     box-shadow: 0 8px 30px #0002
 }
 
+.route-card.selected {
+    background: linear-gradient(135deg, #e8f5d8, #d4ecc0);
+    border-color: #8abb6e;
+    border-radius: 6px;
+    box-shadow: 0 0 0 2px #8abb6e, 0 4px 12px #8abb6e20;
+}
+
+/* Ensure navbar links have pointer cursor */
+.nav-links a,
+.nav-actions a {
+    cursor: pointer;
+}
+
+/* Highlight building when selected via map */
+.building-active {
+    background: rgba(186, 243, 106, 0.2);
+    outline: 2px solid #b9f36a;
+}
+
 .logo {
     display: flex;
     align-items: center;
@@ -586,6 +605,27 @@ select {
     gap: 20px
 }
 
+.dropdown-label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #e0e0e0;
+}
+
+.dropdown-select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #555;
+    border-radius: 4px;
+    background: #111;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.dropdown-select:focus {
+    outline: 2px solid #b9f36a;
+}
+
 .button {
     display: inline-flex;
     align-items: center;
@@ -596,9 +636,83 @@ select {
     border-radius: 4px;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: .02em;
-    transition: .25s;
+    letter-spacing: 0.02em;
+    transition: 0.25s;
     cursor: pointer
+}
+
+.button:active {
+    transform: translateY(0) scale(0.97)
+}
+
+.button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none
+}
+
+.field-error {
+    color: #c0392b;
+    font: 10px 'DM Mono', monospace;
+    letter-spacing: 0.04em;
+    margin: 4px 0 8px;
+    animation: status-in 0.3s ease both
+}
+
+.accepted-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font: 700 9px 'DM Mono', monospace;
+    color: #4a8a3a;
+    letter-spacing: 0.08em;
+    padding: 4px 8px;
+    background: #d4ecc0;
+    border-radius: 3px
+}
+
+.toast-container {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    pointer-events: none
+}
+
+.toast {
+    background: #1b241c;
+    color: #e8f0e0;
+    font: 500 13px 'Outfit', sans-serif;
+    padding: 14px 22px;
+    border-radius: 6px;
+    box-shadow: 0 12px 40px #0006;
+    border: 1px solid #ffffff18;
+    pointer-events: auto;
+    animation: toast-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both
+}
+
+.toast-success {
+    border-left: 3px solid #b9f36a
+}
+
+.toast-info {
+    border-left: 3px solid #92c5ca
+}
+
+@keyframes toast-in {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.96)
+    }
+    to {
+        opacity: 1;
+        transform: none
+    }
 }
 
 .button:hover {

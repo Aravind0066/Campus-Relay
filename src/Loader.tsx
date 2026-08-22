@@ -39,7 +39,7 @@ export default function Loader({ onComplete }: { onComplete: () => void }) {
   }
 
   // Custom easing for the diagonal travel – smooth acceleration then gentle decel
-  const travelEase = [0.4, 0, 0.2, 1];
+  const travelEase = [0.4, 0, 0.2, 1] as const;
 
   // Timeline constants (seconds)
   const fadeInDelay = 0.0;
