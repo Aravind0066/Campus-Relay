@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import Loader from './Loader'
 
 function useInView() {
   const ref = useRef<HTMLDivElement>(null)
@@ -30,9 +32,176 @@ function Hero() { return <section id="top" className="hero"><div className="hero
 function StorySection() { const events = [['08:42', 'Charger left in the library', 'A tiny problem on a very full day.'], ['09:05', 'Class starts in 20 minutes', 'Cross-campus detours are not the answer.'], ['09:09', 'A matching route appears', 'Someone is already walking to Hostel C.'], ['09:15', 'Relay complete', 'One useful trip. Two better days.']]; return <section className="section light-section"><div className="section-inner"><Reveal><p className="eyebrow eyebrow-dark"><span /> THE EVERYDAY PROBLEM</p><h2>Campus life<br /><em>moves fast.</em></h2></Reveal><div className="story-grid"><Reveal delay={100}><p className="story-intro">The best delivery network is already here. It is made of the people walking to class, grabbing lunch, and heading home.</p><div className="story-route"><div className="route-line"><span /></div><div><b>Library</b><small>→</small><b>Hostel C</b></div></div></Reveal><div className="timeline">{events.map(([time, title, body], index) => <Reveal key={time} delay={index * 80}><div className={`timeline-item ${index === 2 ? 'timeline-active' : ''}`}><time>{time}</time><div><h3>{title}</h3><p>{body}</p></div><span className="timeline-marker">{index === 3 ? '✓' : index + 1}</span></div></Reveal>)}</div></div></div></section> }
 function DifferenceSection() { return <section className="section network-section"><div className="section-inner"><Reveal><p className="eyebrow"><span /> THE RELAY DIFFERENCE</p><h2>Do not create<br />another trip.<br /><em>Connect the one<br />already happening.</em></h2></Reveal><div className="comparison"><Reveal delay={100}><div className="compare-column compare-muted"><p className="compare-label">Traditional delivery</p><div className="compare-route"><span>REQUEST</span><i>↓</i><span>FIND DRIVER</span><i>↓</i><span>WAIT</span><i>↓</i><span>DELIVERY</span></div><small>New route · extra coordination · more waiting</small></div></Reveal><Reveal delay={200}><div className="compare-column compare-relay"><p className="compare-label">Relay</p><div className="compare-route"><span>REQUEST</span><i>↓</i><span>FIND EXISTING MOVEMENT</span><i>↓</i><span>MATCH</span><i>↓</i><span>RELAY</span></div><small>Same campus · small detour · useful movement</small></div></Reveal></div></div></section> }
 function HowItWorks() { const steps = [{ n: '01', title: 'Request', body: 'Tell Relay what needs to move and where it needs to go.' }, { n: '02', title: 'Match', body: 'We find a student whose existing route makes sense.' }, { n: '03', title: 'Relay', body: 'They pick it up while already heading that way.' }, { n: '04', title: 'Done', body: 'It arrives. They earn points. Campus keeps moving.' }]; const [active, setActive] = useState(0); useEffect(() => { const timer = setInterval(() => setActive(v => (v + 1) % steps.length), 4200); return () => clearInterval(timer) }, []); return <section id="how-it-works" className="section process-section light-section"><div className="section-inner"><Reveal><p className="eyebrow eyebrow-dark"><span /> A SIMPLE LOOP</p><div className="process-heading"><h2>One trip.<br /><em>Four moments.</em></h2><p>Relay fits into the movement that is already part of your day.</p></div></Reveal><div className="process-grid"><div className="step-list">{steps.map((step, index) => <button key={step.n} className={`step ${active === index ? 'step-active' : ''}`} onClick={() => setActive(index)}><span>{step.n}</span><div><h3>{step.title}</h3><p>{step.body}</p></div><b>↗</b></button>)}</div><div className="product-preview"><div className="preview-top"><span>relay / request</span><span><i className="live-dot" /> demo</span></div><div className="preview-map"><div className="preview-path" /><div className="preview-pin pin-a">A</div><div className="preview-pin pin-b">B</div><div className="preview-traveler">●</div></div><div className="preview-status"><span className="status-kicker">{steps[active].n} / 04</span><strong>{steps[active].title === 'Done' ? 'Relay complete.' : steps[active].title === 'Relay' ? 'Arjun is on his way.' : steps[active].title === 'Match' ? 'Match found nearby.' : 'What needs to move?'}</strong><span>{steps[active].body}</span></div></div></div></div></section> }
-function RequestDemo() { const [from, setFrom] = useState('Library'); const [to, setTo] = useState('Hostel C'); const [item, setItem] = useState('Charger'); const [status, setStatus] = useState<'idle' | 'searching' | 'found'>('idle'); const findRelay = () => { setStatus('searching'); window.setTimeout(() => setStatus('found'), 1200) }; return <section id="try-a-relay" className="section demo-section"><div className="section-inner demo-layout"><Reveal><p className="eyebrow"><span /> A LIVING PRODUCT DEMO</p><h2>Try a<br /><em>Relay.</em></h2><p className="demo-copy">See how quickly an everyday request becomes a shared route.</p><p className="demo-note"><i className="live-dot" /> Campus simulation · no account needed</p></Reveal><Reveal delay={130}><div className="request-panel"><div className="panel-header"><div><span className="status-kicker">NEW REQUEST</span><h3>What needs to move?</h3></div><span className="panel-step">01—03</span></div><label>FROM<select value={from} onChange={e => setFrom(e.target.value)}><option>Library</option><option>Academic Block</option><option>Cafeteria</option><option>Labs</option></select></label><label>TO<select value={to} onChange={e => setTo(e.target.value)}><option>Hostel C</option><option>Student Center</option><option>Gym</option><option>Library</option></select></label><label>WHAT<select value={item} onChange={e => setItem(e.target.value)}><option>Charger</option><option>Notebook</option><option>Keys</option><option>Other</option></select></label>{status === 'idle' && <button className="button button-lime button-full" onClick={findRelay}>Find a Relay <Arrow /></button>}{status === 'searching' && <div className="finding"><span className="finding-line" />Looking for someone already heading there...</div>}{status === 'found' && <div className="match-result"><div className="match-head"><span className="match-check">✓</span><div><span className="status-kicker">MATCH FOUND</span><strong>Arjun is already going your way.</strong></div></div><div className="match-route"><span>{from}</span><i>→</i><span>{to}</span></div><div className="match-meta"><span><b>8 min</b> arrival</span><span><b>+20</b> Relay Points</span></div><button className="button button-lime button-full" onClick={() => setStatus('idle')}>Request Relay <Arrow /></button></div>}</div></Reveal></div></section> }
+function RequestDemo() { 
+  const [from, setFrom] = useState('Library'); 
+  const [to, setTo] = useState('Hostel C'); 
+  const [item, setItem] = useState('Charger'); 
+  const [status, setStatus] = useState<'idle' | 'searching' | 'found' | 'submitting' | 'tracking' | 'success' | 'empty'>('idle'); 
+
+  const findRelay = () => { 
+    setStatus('searching'); 
+    window.setTimeout(() => {
+      // randomly show empty state or found
+      if (Math.random() > 0.8) {
+        setStatus('empty');
+      } else {
+        setStatus('found');
+      }
+    }, 1800);
+  }; 
+  
+  const submitRequest = () => {
+    setStatus('submitting');
+    window.setTimeout(() => setStatus('tracking'), 1500);
+  };
+  
+  const finishRelay = () => {
+    setStatus('success');
+    window.setTimeout(() => setStatus('idle'), 4000);
+  };
+  
+  // Simulation for tracking
+  useEffect(() => {
+    if (status === 'tracking') {
+      const timer = window.setTimeout(finishRelay, 3000);
+      return () => clearTimeout(timer);
+    }
+  }, [status]);
+
+  return (
+    <section id="try-a-relay" className="section demo-section">
+      <div className="section-inner demo-layout">
+        <Reveal>
+          <p className="eyebrow"><span /> A LIVING PRODUCT DEMO</p>
+          <h2>Try a<br /><em>Relay.</em></h2>
+          <p className="demo-copy">See how quickly an everyday request becomes a shared route.</p>
+          <p className="demo-note"><i className="live-dot" /> Campus simulation · no account needed</p>
+        </Reveal>
+        <Reveal delay={130}>
+          <div className="request-panel">
+            <div className="panel-header">
+              <div>
+                <span className="status-kicker">{status === 'idle' ? 'NEW REQUEST' : 'RELAY STATUS'}</span>
+                <h3>{status === 'idle' ? 'What needs to move?' : status === 'tracking' ? 'In Transit' : status === 'success' ? 'Relay Complete' : status === 'empty' ? 'No Match' : 'Matching...'}</h3>
+              </div>
+              <span className="panel-step">01—03</span>
+            </div>
+            
+            {status === 'idle' && (
+              <>
+                <label>FROM<select value={from} onChange={e => setFrom(e.target.value)}><option>Library</option><option>Academic Block</option><option>Cafeteria</option><option>Labs</option></select></label>
+                <label>TO<select value={to} onChange={e => setTo(e.target.value)}><option>Hostel C</option><option>Student Center</option><option>Gym</option><option>Library</option></select></label>
+                <label>WHAT<select value={item} onChange={e => setItem(e.target.value)}><option>Charger</option><option>Notebook</option><option>Keys</option><option>Other</option></select></label>
+                <button className="button button-lime button-full" onClick={findRelay}>Find a Relay <Arrow /></button>
+              </>
+            )}
+            
+            {status === 'searching' && (
+              <div className="finding">
+                <svg viewBox="0 0 100 20" className="searching-svg">
+                  <motion.path d="M 10 10 L 90 10" stroke="#e0e0e0" strokeWidth="2" strokeDasharray="4 4" />
+                  <motion.path d="M 10 10 L 90 10" stroke="#5b874f" strokeWidth="2" 
+                    initial={{ pathLength: 0, opacity: 0 }}
+                    animate={{ pathLength: 1, opacity: 1 }}
+                    transition={{ duration: 1.5, ease: "easeInOut", repeat: Infinity }}
+                  />
+                </svg>
+                <div className="searching-text">Looking for a matching route...</div>
+              </div>
+            )}
+            
+            {status === 'empty' && (
+              <div className="empty-state">
+                <div className="empty-title">No one is heading that way yet.</div>
+                <div className="empty-copy">Relay will keep looking for a matching route.</div>
+                <button className="button button-dark button-full" onClick={() => setStatus('idle')}>Notify me when a route appears</button>
+              </div>
+            )}
+            
+            {status === 'found' && (
+              <div className="match-result">
+                <div className="match-head">
+                  <span className="match-check">✓</span>
+                  <div>
+                    <span className="status-kicker">MATCH FOUND</span>
+                    <strong>Arjun is already going your way.</strong>
+                  </div>
+                </div>
+                <div className="match-route"><span>{from}</span><i>→</i><span>{to}</span></div>
+                <div className="match-meta"><span><b>8 min</b> arrival</span><span><b>+20</b> Relay Points</span></div>
+                <button className="button button-lime button-full" onClick={submitRequest}>Request Relay <Arrow /></button>
+              </div>
+            )}
+            
+            {status === 'submitting' && (
+              <div className="submitting">
+                <svg viewBox="0 0 100 20" className="submitting-svg">
+                  <path d="M 10 10 L 90 10" stroke="#e0e0e0" strokeWidth="2" />
+                  <motion.circle r="3" fill="#5b874f" initial={{ cx: 10, cy: 10 }} animate={{ cx: 90, cy: 10 }} transition={{ duration: 1.2, ease: "easeInOut" }} />
+                </svg>
+                <div className="submitting-text">REQUEST SENT</div>
+              </div>
+            )}
+
+            {status === 'tracking' && (
+              <div className="tracking">
+                <div className="tracking-status">PICKED UP <i>↓</i> IN TRANSIT</div>
+                <svg viewBox="0 0 100 20" className="tracking-svg">
+                  <circle cx="10" cy="10" r="3" fill="#1a1a1a" />
+                  <path d="M 10 10 L 90 10" stroke="#1a1a1a" strokeWidth="2" strokeDasharray="2 4" />
+                  <circle cx="90" cy="10" r="3" fill="transparent" stroke="#1a1a1a" strokeWidth="2" />
+                  <motion.circle r="3" fill="#5b874f" initial={{ cx: 10, cy: 10 }} animate={{ cx: 90, cy: 10 }} transition={{ duration: 3, ease: "linear" }} />
+                </svg>
+              </div>
+            )}
+            
+            {status === 'success' && (
+              <div className="success">
+                <svg viewBox="0 0 100 40" className="success-svg">
+                   <circle cx="50" cy="20" r="3" fill="#5b874f" />
+                   <motion.circle cx="50" cy="20" r="3" fill="transparent" stroke="#5b874f" strokeWidth="1" initial={{ scale: 1, opacity: 1 }} animate={{ scale: 3, opacity: 0 }} transition={{ duration: 1, ease: "easeOut" }} />
+                </svg>
+                <div className="success-title">RELAY COMPLETE</div>
+                <div className="success-meta">+20 Relay Points</div>
+                <div className="success-copy">Thanks for keeping campus moving.</div>
+              </div>
+            )}
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
 function RelayerSection() { return <section id="relayers" className="section relayer-section light-green-section"><div className="section-inner relayer-layout"><Reveal><div className="relayer-intro"><p className="eyebrow eyebrow-dark"><span /> FOR RELAYERS</p><h2>Your route<br /><em>is worth something.</em></h2><p>You do not become a delivery person. You just help someone while you are already on your way.</p><a href="#try-a-relay" className="text-link text-link-dark">Become a Relayer <Arrow /></a></div></Reveal><Reveal delay={120}><div className="relayer-dashboard"><div className="dashboard-top"><span>TODAY / TUESDAY</span><strong><i className="live-dot" /> YOUR ROUTE</strong></div><div className="dashboard-stats"><div><b>3</b><span>nearby requests</span></div><div><b>12</b><span>points earned</span></div><div><b>4.2</b><span>km helped</span></div></div>{[['Library', 'Hostel C', '+20', '2 min detour'], ['Lab Block', 'Cafeteria', '+15', '1 min detour']].map(([from, to, points, detour]) => <div className="route-card" key={from}><span className="route-avatar">{from[0]}</span><div><b>{from} → {to}</b><small>{detour} · on your way</small></div><strong>{points}<small>points</small></strong><button aria-label={`Accept route from ${from} to ${to}`}>+</button></div>)}</div></Reveal></div></section> }
 function TrustSection() { return <section className="section trust-section"><div className="section-inner trust-layout"><Reveal><p className="eyebrow"><span /> TRUST, MADE VISIBLE</p><h2>Built around people<br />you share <em>campus with.</em></h2><p>Relay adds structure to the trust that already exists in a campus community.</p></Reveal><Reveal delay={120}><div className="trust-card"><div className="trust-profile"><div className="avatar">AS</div><div><strong>Arjun Sharma</strong><span>Verified student · Hostel C</span></div><b>94 <small>RELIABILITY</small></b></div><div className="trust-progress"><span /><span /><span /><span /></div><div className="trust-checks"><span>✓ Pickup confirmed</span><span>✓ Delivery confirmed</span><span>◷ Report / help</span></div></div></Reveal></div></section> }
 function Campuses() { return <section id="campuses" className="section campus-section light-section"><div className="section-inner campus-layout"><Reveal><p className="eyebrow eyebrow-dark"><span /> FOR CAMPUSES</p><h2>Every campus<br />already has<br /><em>a network.</em></h2><p>Relay gives universities a lightweight logistics layer that feels native to student life.</p><a className="button button-dark" href="mailto:hello@relay.campus">Talk to Relay <Arrow /></a></Reveal><Reveal delay={120}><div className="network-art"><div className="network-grid" />{Array.from({ length: 14 }, (_, i) => <span key={i} className={`network-node node-${i}`} />)}<svg viewBox="0 0 420 300" aria-hidden="true"><path d="M30 230L105 164 178 210 225 92 310 151 385 54M105 164L225 92M178 210L310 151M225 92L385 54" /></svg><div className="network-label"><strong>THE MORE CAMPUS MOVES</strong><span>the more useful every route becomes</span></div></div></Reveal></div></section> }
 function Footer() { return <footer><div className="footer-inner"><Logo /><span className="footer-tagline">Keep campus moving.</span><div className="footer-links">{navItems.map(([label, href]) => <a key={label} href={href}>{label}</a>)}</div><span className="footer-copy">© 2026 Relay · Built for the people already on their way.</span></div></footer> }
-export default function App() { return <div className="app"><Navbar /><main><Hero /><StorySection /><DifferenceSection /><HowItWorks /><RequestDemo /><RelayerSection /><TrustSection /><Campuses /><section className="final-cta"><div><p className="eyebrow"><span /> JOIN THE MOVEMENT</p><h2>Make the route<br /><em>more useful.</em></h2><a href="#try-a-relay" className="button button-lime">Request a Relay <Arrow /></a></div><div className="final-route">•••••<span>→</span>•••••</div></section></main><Footer /></div> }
+export default function App() { 
+  return (
+    <>
+      <Loader onComplete={() => {}} />
+      <div className="app">
+        <Navbar />
+        <main>
+          <Hero />
+          <StorySection />
+          <DifferenceSection />
+          <HowItWorks />
+          <RequestDemo />
+          <RelayerSection />
+          <TrustSection />
+          <Campuses />
+          <section className="final-cta">
+            <div>
+              <p className="eyebrow"><span /> JOIN THE MOVEMENT</p>
+              <h2>Make the route<br /><em>more useful.</em></h2>
+              <a href="#try-a-relay" className="button button-lime">Request a Relay <Arrow /></a>
+            </div>
+            <div className="final-route">•••••<span>→</span>•••••</div>
+          </section>
+        </main>
+        <Footer />
+      </div>
+    </>
+  ); 
+}
